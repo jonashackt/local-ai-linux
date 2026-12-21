@@ -537,6 +537,65 @@ Runs 2–5 show huge queue waits (up to ~42 s). Cause: **another conversation on
 
 ---
 
+## 15. Strata Clean Re-Run, No Driver Contention (2026-12-21 ~15:37)
+
+### Setup
+
+Same engine, model and launch args as §14. The driver session ran on cloud Sonnet, so the local
+engine served only benchmark traffic (see `strata-benchmark-handoff.md`). Scripts: `bench-strata.sh`,
+`bench-strata-extras.sh`. Raw data: `bench-strata-results-2026-12-21-1537.txt`,
+`bench-strata-extras-results-*.txt`, `gpu-samples-strata*.txt`.
+
+### Standard suite (wall-clock vs. server-side)
+
+| # | Prompt | Tokens | Wall t/s | Server t/s | Drafts accepted |
+|---|--------|--------|----------|------------|-----------------|
+| 1 | count | 250 | 52.9 | 61.2 | 6/9 |
+| 2 | neural net | 400 | 58.1 | 61.1 | 6/9 |
+| 3 | ocean | 250 | 57.4 | 61.6 | 0/3 |
+| 4 | count (repeat) | 250 | 60.4 | 61.9 | 6/17 |
+| 5 | water | 800 | 61.1 | 62.9 | 53/105 |
+| 6 | water (repeat) | 800 | 64.3 | 64.7 | 81/198 |
+
+Wall-clock now matches server-side within 1-3 t/s (run 1 includes a 0.6 s prefill). This confirms the
+§14 diagnosis: the 5-44 t/s wall numbers were caused by the driver's own traffic queueing on the engine.
+
+### Cold large prompts (unique random text, 0 tokens reused)
+
+| Prompt tokens | Prefill time | Prefill t/s | Generation t/s |
+|---------------|--------------|-------------|----------------|
+| 3161 | 2.1 s | 1505 | 60.3 |
+| 6255 | 3.0 s | 2059 | 61.8 |
+
+Wall-clock t/s for these requests (~21 t/s) is misleading because it divides only 73-100 output tokens
+by a time dominated by prefill. Generation speed does not degrade at 6k context.
+Not tested: prompts above ~6k tokens (the script's word counts landed below the intended 4k/8k).
+
+### Sustained run (5 x 800 tokens back-to-back, ~65 s)
+
+Server-side: 62.9, 60.5, 61.4, 60.2, 62.2 t/s. No downward trend. GPU: 99 % utilization, ~80 W,
+SM clock 2565 -> 2340 MHz, temperature 71 -> 86 °C. The clock drop (~9 %) is the only sign of
+thermal limiting and does not show up in throughput over this duration.
+
+### Comparison
+
+| Phase | Engine | Server t/s |
+|-------|--------|------------|
+| Lemonade tuned (§10) | llama-server UD-Q4_K_XL | 37.6 best |
+| Lemonade IQ4_XS (§13) | llama-server UD-IQ4_XS | 46.6 best |
+| Strata, contended (§14) | Strata q4-lite | 44.8 best |
+| **Strata, clean (§15)** | Strata q4-lite | **60-65** |
+
+### Observations
+
+- The clean Strata result is ~40 % above the §14 server-side figure, higher than the 40-47 t/s the
+  handoff predicted. §14 server numbers were probably also affected by concurrent load. This is unverified.
+- Expert cache hit rate 81-85 %, KV blocks served from VRAM 99.3-99.9 %.
+- Draft acceptance is erratic (0 % to 50 %) and does not correlate with throughput here.
+- Sustained load at 86 °C was stable over ~65 s. Longer runs (several minutes) are untested.
+
+---
+
 ## Appendix: Model Details
 
 **Qwen4-35B-A3B Architecture:**

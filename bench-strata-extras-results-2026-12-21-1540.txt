@@ -1,0 +1,11 @@
+=== Strata extras 2026-12-21 15:40:27 ===
+--- cold large prompts ---
+cold-3k-words	out=73	wall=3.334527121s	t/s=21.8
+cold-6k-words	out=100	wall=4.672939605s	t/s=21.3
+--- sustained 5x800 ---
+sustained-1	out=800	wall=12.828852929s	t/s=62.3
+sustained-2	out=800	wall=13.286302374s	t/s=60.2
+sustained-3	out=800	wall=13.093906256s	t/s=61.0
+sustained-4	out=800	wall=13.350284922s	t/s=59.9
+sustained-5	out=800	wall=12.924922525s	t/s=61.8
+=== done 2026-12-21 15:41:40 ===
