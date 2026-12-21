@@ -12,7 +12,7 @@ for mode in full no-tools minimal; do
     | .cache_prompt = false
     | .max_tokens = 1
     | .chat_template_kwargs = {enable_thinking: false}
-  ' request-2026-12-18.txt |
+  ' "$(dirname "$0")/request-2026-12-18.txt" |
     curl -s http://127.0.0.1:8001/v1/chat/completions \
       -H 'Content-Type: application/json' \
       -d @- |

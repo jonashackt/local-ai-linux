@@ -1,0 +1,6 @@
+strata serve: prompt 37 tokens = 0 reused + 37 read in 624 ms (59.3 tok/s), 250 generated in 4082 ms (61.2 tok/s), drafts accepted 6 of 9, 1 checkpoints
+strata serve: prompt 34 tokens = 0 reused + 34 read in 312 ms (108.8 tok/s), 400 generated in 6551 ms (61.1 tok/s), drafts accepted 6 of 9, 1 checkpoints
+strata serve: prompt 29 tokens = 0 reused + 29 read in 274 ms (105.9 tok/s), 250 generated in 4060 ms (61.6 tok/s), drafts accepted 0 of 3, 1 checkpoints
+strata serve: prompt 37 tokens = 33 reused + 4 read in 76 ms (52.5 tok/s), 250 generated in 4041 ms (61.9 tok/s), drafts accepted 6 of 17, 1 checkpoints
+strata serve: prompt 42 tokens = 0 reused + 42 read in 365 ms (115.1 tok/s), 800 generated in 12712 ms (62.9 tok/s), drafts accepted 53 of 105, 1 checkpoints
+strata serve: prompt 42 tokens = 38 reused + 4 read in 52 ms (77.2 tok/s), 800 generated in 12361 ms (64.7 tok/s), drafts accepted 81 of 198, 1 checkpoints

@@ -474,7 +474,7 @@ Switched from Lemonade/llama-server to **Strata** ([github.com/Niko1221/Strata](
 
 Notable architecture differences vs. llama-server: expert cache with auto tiering (GPU/RAM/SSD), KV streaming with 16k-token resident window, conversation cache with SSD spill tier, built-in suffix-draft speculative decoding (`--spec 2`).
 
-### Controlled benchmarks (wall-clock, non-streaming, `bench-strata.sh`)
+### Controlled benchmarks (wall-clock, non-streaming, early `bench-strata.sh`, now `bench/bench.sh`; raw data in `results/rtx4060-laptop-linux/2026-12-21-contended/`)
 
 Same prompt suite as section 13 for comparability:
 
@@ -531,7 +531,7 @@ Runs 2–5 show huge queue waits (up to ~42 s). Cause: **another conversation on
 ### Recommendation
 
 - **Strata is the clear winner for this hardware** — same model, ~2× the consistent throughput, better GPU utilization.
-- For clean benchmarks: close/pause other Strata conversations, then re-run `bench-strata.sh` (wall-clock will then match server-side).
+- For clean benchmarks: close/pause other Strata conversations, then re-run `bench/bench.sh` (wall-clock will then match server-side).
 - Tuning knobs live in the instance JSON (`~/.strata/data/native-instances/*.json`): `--kv-resident`, `--conversation-cache-mib`, `--vram-reserve-mib`, `--expert-cache`.
 - If long generations under contention matter, watch the engine log for queue waits (`prompt ... read in X ms` growing).
 
@@ -542,9 +542,8 @@ Runs 2–5 show huge queue waits (up to ~42 s). Cause: **another conversation on
 ### Setup
 
 Same engine, model and launch args as §14. The driver session ran on cloud Sonnet, so the local
-engine served only benchmark traffic (see `strata-benchmark-handoff.md`). Scripts: `bench-strata.sh`,
-`bench-strata-extras.sh`. Raw data: `bench-strata-results-2026-12-21-1537.txt`,
-`bench-strata-extras-results-*.txt`, `gpu-samples-strata*.txt`.
+engine served only benchmark traffic (see `docs/benchmark-guide.md`). The two original scripts were merged into
+`bench/bench.sh` afterwards. Raw data: `results/rtx4060-laptop-linux/2026-12-21-clean/`.
 
 ### Standard suite (wall-clock vs. server-side)
 
