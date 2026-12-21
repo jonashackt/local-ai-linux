@@ -474,7 +474,7 @@ Switched from Lemonade/llama-server to **Strata** ([github.com/Niko1221/Strata](
 
 Notable architecture differences vs. llama-server: expert cache with auto tiering (GPU/RAM/SSD), KV streaming with 16k-token resident window, conversation cache with SSD spill tier, built-in suffix-draft speculative decoding (`--spec 2`).
 
-### Controlled benchmarks (wall-clock, non-streaming, early `bench-strata.sh`, now `bench/bench.sh`; raw data in `results/rtx4060-laptop-linux/2026-12-21-contended/`)
+### Controlled benchmarks (wall-clock, non-streaming, early `bench-strata.sh`, now `bench/bench.sh`; raw data in `results/rtx4060-laptop-linux/2026-12-21-strata-contended/`)
 
 Same prompt suite as section 13 for comparability:
 
@@ -543,7 +543,7 @@ Runs 2–5 show huge queue waits (up to ~42 s). Cause: **another conversation on
 
 Same engine, model and launch args as §14. The driver session ran on cloud Sonnet, so the local
 engine served only benchmark traffic (see `docs/benchmark-guide.md`). The two original scripts were merged into
-`bench/bench.sh` afterwards. Raw data: `results/rtx4060-laptop-linux/2026-12-21-clean/`.
+`bench/bench.sh` afterwards. Raw data: `results/rtx4060-laptop-linux/2026-12-21-strata-clean/`.
 
 ### Standard suite (wall-clock vs. server-side)
 

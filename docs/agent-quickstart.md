@@ -28,9 +28,9 @@ Follow the steps in order. Humans: [`benchmark-guide.md`](benchmark-guide.md) ha
 3. **Check the engine is idle:** the log's last lines should be older than ~60 s, GPU utilization near 0 %
    (`nvidia-smi` on NVIDIA). If not, ask the user to pause other Strata chats.
 4. **Pick a slug** `<cpu-or-gpu>-<form-factor>-<os>`, e.g. `rtx4060-laptop-linux`, `m5-pro-macos`. Existing slugs: `ls results/`.
-5. **Run:** `bench/bench.sh --machine <slug> --label clean --extras` (takes ~2.5 minutes). Don't run other heavy
+5. **Run:** `bench/bench.sh --machine <slug> --label strata-clean --extras` (takes ~2.5 minutes). Don't run other heavy
    work meanwhile.
-6. **Sanity-check the result** in `results/<slug>/<date>-clean/`: `wall.tsv` has no `ERROR` lines, `server.tsv` has 13 rows (header excluded), wall-clock t/s is within a few t/s of server-side t/s for the 250-800 token rows. If wall-clock is far
+6. **Sanity-check the result** in `results/<slug>/<date>-strata-clean/`: `wall.tsv` has no `ERROR` lines, `server.tsv` has 13 rows (header excluded), wall-clock t/s is within a few t/s of server-side t/s for the 250-800 token rows. If wall-clock is far
    below, something else used the engine: find out what and re-run.
 7. **Create `results/<slug>/machine.md`** from `results/_template/machine.md`. Fill the fields from the system, not
    from guesses: `env.txt` in the run folder, `nvidia-smi`, `sysctl -n machdep.cpu.brand_string hw.memsize` (macOS),

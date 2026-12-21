@@ -34,8 +34,8 @@ The log path above is the Linux default. Override it with `STRATA_LOG` if yours 
 ## 3. Run
 
 ```bash
-bench/bench.sh --machine <slug> --label clean            # standard suite, 6 prompts
-bench/bench.sh --machine <slug> --label clean --extras   # + cold 3k/6k-token prompts + 5x800 sustained
+bench/bench.sh --machine <slug> --label strata-clean            # standard suite, 6 prompts
+bench/bench.sh --machine <slug> --label strata-clean --extras   # + cold 3k/6k-token prompts + 5x800 sustained
 ```
 
 Results land in `results/<slug>/<date>-<label>/`. See [`bench/README.md`](../bench/README.md) for the
