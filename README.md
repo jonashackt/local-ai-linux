@@ -6,14 +6,22 @@ hardware, same prompts. Result: Strata reaches 60-65 t/s (Lemonade: 32-47 t/s).
 
 ## Quick start
 
-```bash
-bench/bench.sh --machine <your-slug> --label clean --extras
-```
+Without an AI agent, you only need a terminal:
 
-Needs a running Strata engine and `curl`, `jq`, `python3`. Read the [benchmark guide](docs/benchmark-guide.md)
-first: the benchmark driver must not use the engine under test.
+1. Install [Strata](https://github.com/Niko1221/Strata), load the model `qwen4-35b-a3b-ud-iq4_xs` and check that it answers on `http://127.0.0.1:47831`.
+2. Install `curl`, `jq` and `python3` (`awk` is usually there).
+3. Close all other Strata chats and anything else that uses the engine (an AI agent on the local model counts too).
+4. Run the suite, about 2.5 minutes with `--extras`:
+   ```bash
+   bench/bench.sh --machine <your-slug> --label clean --extras
+   ```
+   `<your-slug>` names your machine, e.g. `rtx4060-laptop-linux`. If the script can't find the engine log, set `STRATA_LOG=<path>` (see [`bench/README.md`](bench/README.md)); without it you only get wall-clock numbers.
+5. Look at `results/<your-slug>/<date>-clean/`: `wall.tsv` (client-side) and `server.tsv` (engine-side) should be within a few t/s of each other.
+6. Add your machine: copy [`results/_template/machine.md`](results/_template/machine.md) to `results/<your-slug>/machine.md`, fill it in, and add a row to [`results/README.md`](results/README.md).
 
-**Using an AI agent (Claude Code etc.)?** Point it at [`docs/agent-quickstart.md`](docs/agent-quickstart.md): it knows what to run and which files to create.
+More background in the [benchmark guide](docs/benchmark-guide.md).
+
+**Using an AI agent (Claude Code etc.)?** Point it at [`docs/agent-quickstart.md`](docs/agent-quickstart.md): it knows what to run and which files to create. It must run on a cloud model, not on the local engine.
 
 ## Where to look
 
