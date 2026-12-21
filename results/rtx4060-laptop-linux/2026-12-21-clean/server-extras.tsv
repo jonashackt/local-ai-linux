@@ -1,0 +1,8 @@
+format	input	cached	output	gen_tok_s	prompt_tok_s
+linux	3161	0	73	60.3	1504.5
+linux	6255	0	100	61.8	2058.6
+linux	42	38	800	62.9	43.0
+linux	42	38	800	60.5	102.9
+linux	42	38	800	61.4	71.8
+linux	42	38	800	60.2	98.1
+linux	42	38	800	62.2	101.1

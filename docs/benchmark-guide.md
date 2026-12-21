@@ -44,8 +44,8 @@ files and env variables.
 ## 4. Read the results
 
 - `wall.tsv`: client-side wall-clock t/s. Includes prefill and any queueing.
-- `server.txt`: engine log lines, one per request. `S tok/s` after `generated in` is the fair
-  generation speed, `P tok/s` after `read in` is prompt processing. For the cold-prompt rows only
+- `server.tsv` / `server.txt`: engine log of the run, normalized and raw. `gen_tok_s` is the fair generation
+  speed, `prompt_tok_s` the prompt processing speed (where the log states it). For the cold-prompt rows only
   the server numbers are meaningful.
 - `gpu.txt`: utilization, memory, power, temperature, SM clock every 10 s (NVIDIA only).
 

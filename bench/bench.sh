@@ -120,7 +120,8 @@ echo "=== done $(date '+%F %T') ===" | tee -a "$WALL"
 
 if [ -f "$LOG" ]; then
   sleep 2
-  tail -n +"$((LOG_START + 1))" "$LOG" | grep 'generated in' | cut -c1-300 > "$OUT/server.txt"
-  echo "server-side lines: $(wc -l < "$OUT/server.txt") (see $OUT/server.txt)"
+  tail -n +"$((LOG_START + 1))" "$LOG" | grep -E 'generated in|Done .{1,5}request [0-9]+|TTFT of request [0-9]+' | cut -c1-300 > "$OUT/server.txt"
+  "$ROOT/bench/parse-server.sh" "$OUT/server.txt" > "$OUT/server.tsv"
+  echo "server-side requests: $(($(wc -l < "$OUT/server.tsv") - 1)) (see $OUT/server.tsv)"
 fi
 echo "results: $OUT"

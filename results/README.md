@@ -10,6 +10,6 @@ One folder per machine, one subfolder per run. Add yours with `bench/bench.sh --
 ## Comparing machines
 
 - Same model file (UD-IQ4_XS), same prompts, same suite. Record engine args and memory architecture in `machine.md`.
-- Compare the **server-side** numbers (`server.txt`). Wall-clock for the cold-prompt rows is dominated by prefill.
+- Compare the **server-side** numbers (`server.tsv`). Wall-clock for the cold-prompt rows is dominated by prefill.
 - Only clean runs count: the benchmark driver must not use the engine under test
   ([`docs/benchmark-guide.md`](../docs/benchmark-guide.md)).
