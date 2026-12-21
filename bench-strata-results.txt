@@ -1,0 +1,8 @@
+=== Strata benchmark 2026-12-21 15:13:34 ===
+1-count	Count from 1 to 100, one number per line.	in=1	out=250	wall=7.048302077s	t/s=35.4
+2-transformer	Explain how a neural network learns, step by step.	in=1	out=400	wall=51.589444958s	t/s=7.7
+3-ocean	Write a poem about the ocean.	in=1	out=250	wall=17.442896886s	t/s=14.3
+4-count	Count from 1 to 100, one number per line.	in=1	out=250	wall=45.615474896s	t/s=5.4
+5-water	Explain the water cycle in great detail, covering evaporation, condensation, precipitation and collection.	in=1	out=800	wall=29.778309737s	t/s=26.8
+6-water	Explain the water cycle in great detail, covering evaporation, condensation, precipitation and collection.	in=1	out=800	wall=18.180755951s	t/s=44.0
+=== done 2026-12-21 15:16:24 ===
