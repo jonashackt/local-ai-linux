@@ -13,6 +13,8 @@ bench/bench.sh --machine <your-slug> --label clean --extras
 Needs a running Strata engine and `curl`, `jq`, `python3`. Read the [benchmark guide](docs/benchmark-guide.md)
 first: the benchmark driver must not use the engine under test.
 
+**Using an AI agent (Claude Code etc.)?** Point it at [`docs/agent-quickstart.md`](docs/agent-quickstart.md): it knows what to run and which files to create.
+
 ## Where to look
 
 - [`results/`](results/README.md): measured numbers per machine, add yours here
